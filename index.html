@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Agro Forte, Futuro Sustentável — Concurso Agrinho 2026. Tecnologia, inovação e preservação ambiental no campo." />
+  <meta name="keywords" content="agrinho 2026, agro sustentável, tecnologia agrícola, meio ambiente, drones, IA no campo" />
+  <title>Agro Forte, Futuro Sustentável | Agrinho 2026</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & VARIÁVEIS GLOBAIS
+    ============================================================ */
+    :root {
+      --color-bg:          #050d0a;
+      --color-bg2:         #091410;
+      --color-surface:     rgba(255,255,255,0.04);
+      --color-surface-hov: rgba(255,255,255,0.08);
+      --color-border:      rgba(255,255,255,0.09);
+      --color-border-hov:  rgba(72,199,120,0.45);
+      --color-primary:     #48c778;
+      --color-primary-dk:  #2d9e57;
+      --color-accent:      #00d4aa;
+      --color-accent2:     #7cfc9a;
+      --color-sky:         #38bdf8;
+      --color-amber:       #f59e0b;
+      --color-rose:        #f43f5e;
+      --color-text:        #e8f5e9;
+      --color-text-muted:  #8aa89c;
+      --color-text-dim:    #4a6b5a;
+      --color-heading:     #ffffff;
+      --radius-sm:         8px;
+      --radius-md:         14px;
+      --radius-lg:         22px;
+      --radius-xl:         32px;
+      --shadow-glow:       0 0 40px rgba(72,199,120,0.18);
+      --shadow-card:       0 8px 40px rgba(0,0,0,0.5);
+      --transition:        all 0.35s cubic-bezier(0.4,0,0.2,1);
+      --font-base:         'Inter', sans-serif;
+      --font-display:      'Space Grotesk', sans-serif;
+      --font-size-base:    16px;
+    }
+
+    /* ---- Light Mode ---- */
+    [data-theme="light"] {
+      --color-bg:          #f0faf4;
+      --color-bg2:         #e8f5ed;
+      --color-surface:     rgba(0,0,0,0.04);
+      --color-surface-hov: rgba(0,0,0,0.07);
+      --color-border:      rgba(0,0,0,0.10);
+      --color-border-hov:  rgba(30,130,70,0.45);
+      --color-primary:     #1a7a42;
+      --color-primary-dk:  #145e33;
+      --color-accent:      #008f7a;
+      --color-accent2:     #2ecc71;
+      --color-sky:         #0284c7;
+      --color-amber:       #d97706;
+      --color-rose:        #e11d48;
+      --color-text:        #1a2e23;
+      --color-text-muted:  #4a6b5a;
+      --color-text-dim:    #8aab99;
+      --color-heading:     #0a1f14;
+      --shadow-glow:       0 0 40px rgba(30,130,70,0.12);
+      --shadow-card:       0 8px 40px rgba(0,0,0,0.10);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: var(--font-size-base); }
+    body {
+      font-family: var(--font-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* Focus visível para acessibilidade */
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--color-primary-dk); border-radius: 99px; }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-sm { padding: 60px 0; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--color-primary);
+      background: rgba(72,199,120,0.12); border: 1px solid rgba(72,199,120,0.25);
+      padding: 5px 14px; border-radius: 99px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700; color: var(--color-heading);
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem; color: var(--color-text-muted);
+      max-width: 600px; line-height: 1.75;
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header .section-subtitle { margin: 0 auto; }
+
+    .glass {
+      background: var(--color-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .glass:hover {
+      background: var(--color-surface-hov);
+      border-color: var(--color-border-hov);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: var(--radius-md);
+      font-size: 0.95rem; font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(72,199,120,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(72,199,120,0.5);
+    }
+    .btn-ghost {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+    .btn-ghost:hover {
+      background: var(--color-surface-hov);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Gradient text */
+    .grad-text {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent), var(--color-accent2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      33%      { transform: translateY(-12px) rotate(1deg); }
+      66%      { transform: translateY(-6px) rotate(-1deg); }
+    }
+    @keyframes pulse-glow {
+      0%,100% { box-shadow: 0 0 0 0 rgba(72,199,120,0.25); }
+      50%      { box-shadow: 0 0 0 20px rgba(72,199,120,0); }
+    }
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes barFill {
+      from { width: 0; }
+    }
+    @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scanLine {
+      0%  { top: 0; opacity: 1; }
+      100%{ top: 100%; opacity: 0; }
+    }
+    @keyframes particleDrift {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+      50%  { opacity: 1; }
+      100% { transform: translateY(-80px) translateX(20px) scale(0.4); opacity: 0; }
+    }
+    @keyframes heroGrid {
+      0%   { opacity: 0.04; }
+      50%  { opacity: 0.08; }
+      100% { opacity: 0.04; }
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* Scroll reveal utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left  { opacity:0; transform:translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right { opacity:0; transform:translateX(40px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       ACCESSIBILITY TOOLBAR
+    ============================================================ */
+    #a11y-bar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 12px;
+      background: rgba(5,13,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+    [data-theme="light"] #a11y-bar { background: rgba(240,250,244,0.94); }
+
+    .a11y-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--color-text-muted);
+      margin-right: 4px;
+    }
+    .a11y-btn {
+      padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      color: var(--color-text); transition: var(--transition);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .a11y-btn:hover { background: var(--color-surface-hov); border-color: var(--color-primary); color: var(--color-primary); }
+    .a11y-btn.active { background: rgba(72,199,120,0.15); border-color: var(--color-primary); color: var(--color-primary); }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 40px; left: 0; right: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      top: 0;
+      background: rgba(5,13,10,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    [data-theme="light"] #navbar.scrolled { background: rgba(240,250,244,0.92); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 1.15rem; color: var(--color-heading);
+    }
+    .nav-logo-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav-link {
+      padding: 8px 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+      color: var(--color-text-muted); transition: var(--transition);
+    }
+    .nav-link:hover { color: var(--color-heading); background: var(--color-surface); }
+    .nav-cta { margin-left: 8px; }
+    #menu-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 8px; border-radius: 8px;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+    }
+    #menu-toggle span {
+      display: block; width: 22px; height: 2px;
+      background: var(--color-text); border-radius: 2px;
+      transition: var(--transition);
+    }
+    #mobile-menu {
+      display: none; position: fixed; top: 104px; left: 16px; right: 16px;
+      z-index: 999; padding: 20px;
+      background: var(--color-bg2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      flex-direction: column; gap: 4px;
+    }
+    #mobile-menu.open { display: flex; animation: fadeInUp 0.3s ease; }
+    .mobile-nav-link {
+      padding: 12px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 500;
+      color: var(--color-text); transition: var(--transition);
+      display: block;
+    }
+    .mobile-nav-link:hover { background: var(--color-surface-hov); color: var(--color-primary); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 110px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.pexels.com/photos/27033028/pexels-photo-27033028.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200') center/cover no-repeat;
+      opacity: 0.12; filter: saturate(0.6);
+    }
+    .hero-bg-gradient {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 50%, rgba(72,199,120,0.12) 0%, transparent 70%),
+                  linear-gradient(180deg, var(--color-bg) 0%, transparent 40%, var(--color-bg) 100%);
+    }
+    /* Animated grid overlay */
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        linear-gradient(rgba(72,199,120,0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(72,199,120,0.6) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: heroGrid 6s ease-in-out infinite;
+    }
+    /* Floating orbs */
+    .hero-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 500px; height: 500px; top: -100px; right: -100px;
+      background: radial-gradient(circle, rgba(72,199,120,0.18), transparent 70%);
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+      width: 300px; height: 300px; bottom: 10%; left: -80px;
+      background: radial-gradient(circle, rgba(0,212,170,0.12), transparent 70%);
+      animation: float 10s ease-in-out infinite reverse;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-eyebrow {
+      margin-bottom: 20px;
+      animation: fadeInUp 0.7s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 800; line-height: 1.08;
+      color: var(--color-heading);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.7s 0.1s ease both;
+    }
+    .hero-description {
+      font-size: 1.1rem; color: var(--color-text-muted);
+      line-height: 1.8; margin-bottom: 36px;
+      animation: fadeInUp 0.7s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      animation: fadeInUp 0.7s 0.3s ease both;
+      margin-bottom: 48px;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      animation: fadeInUp 0.7s 0.4s ease both;
+    }
+    .hero-stat {
+      padding: 18px 16px; border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .hero-stat:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-3px);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem; font-weight: 800;
+      line-height: 1; margin-bottom: 4px;
+    }
+    .hero-stat-lbl { font-size: 0.72rem; color: var(--color-text-muted); font-weight: 500; letter-spacing: 0.05em; }
+
+    /* Hero visual side */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      animation: fadeIn 1s 0.3s ease both;
+    }
+    .hero-drone-img {
+      width: 100%; max-width: 540px; border-radius: var(--radius-xl);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(72,199,120,0.15);
+      animation: float 6s ease-in-out infinite;
+      position: relative; z-index: 1;
+    }
+    .hero-badge {
+      position: absolute; padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      backdrop-filter: blur(20px);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 600; color: var(--color-heading);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    .hero-badge-1 { top: 10%; left: -10%; }
+    .hero-badge-2 { bottom: 15%; right: -10%; }
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--color-primary);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       PARTICLES
+    ============================================================ */
+    #particles-canvas {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    }
+
+    /* ============================================================
+       SECTION: O DESAFIO GLOBAL
+    ============================================================ */
+    #challenge { background: var(--color-bg2); }
+    .challenge-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .challenge-cards { display: flex; flex-direction: column; gap: 16px; }
+    .challenge-card {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 22px; border-radius: var(--radius-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .challenge-card:hover {
+      background: var(--color-surface-hov);
+      border-color: var(--color-border-hov);
+      transform: translateX(6px);
+    }
+    .challenge-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .challenge-icon-green { background: rgba(72,199,120,0.12); }
+    .challenge-icon-sky   { background: rgba(56,189,248,0.12); }
+    .challenge-icon-amber { background: rgba(245,158,11,0.12); }
+    .challenge-icon-rose  { background: rgba(244,63,94,0.12); }
+    .challenge-card h4 { font-weight: 700; color: var(--color-heading); margin-bottom: 4px; font-size: 0.95rem; }
+    .challenge-card p  { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6; }
+
+    /* World map / visual */
+    .challenge-visual {
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .stat-row {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stat-row-header { display: flex; justify-content: space-between; align-items: center; }
+    .stat-row-label { font-size: 0.85rem; font-weight: 600; color: var(--color-text); }
+    .stat-row-val   { font-size: 0.85rem; font-weight: 700; color: var(--color-primary); }
+    .progress-track {
+      height: 8px; background: rgba(255,255,255,0.07);
+      border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="light"] .progress-track { background: rgba(0,0,0,0.08); }
+
+    /* ============================================================
+       SECTION: TECNOLOGIA NO CAMPO
+    ============================================================ */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .tech-card {
+      padding: 30px; border-radius: var(--radius-lg);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .tech-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(135deg, rgba(72,199,120,0.08), rgba(0,212,170,0.04));
+      transition: opacity 0.35s ease;
+    }
+    .tech-card:hover::before { opacity: 1; }
+    .tech-card:hover {
+      border-color: var(--color-border-hov);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+    }
+    .tech-card-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+    .tech-card:hover .tech-card-icon { transform: scale(1.1) rotate(-4deg); }
+    .tech-card-tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--color-accent);
+      margin-bottom: 8px; display: block;
+    }
+    .tech-card h3 {
+      font-family: var(--font-display); font-size: 1.15rem;
+      font-weight: 700; color: var(--color-heading); margin-bottom: 10px;
+    }
+    .tech-card p { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.7; }
+    .tech-card-stat {
+      margin-top: 20px; padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: var(--color-primary); font-weight: 600;
+    }
+
+    /* ============================================================
+       SECTION: SIMULADOR
+    ============================================================ */
+    #simulator { background: var(--color-bg2); }
+    .sim-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+    }
+    .sim-form { padding: 36px; border-radius: var(--radius-xl); }
+    .sim-results { padding: 36px; border-radius: var(--radius-xl); }
+    .form-group { margin-bottom: 22px; }
+    .form-label {
+      display: block; font-size: 0.85rem; font-weight: 600;
+      color: var(--color-text); margin-bottom: 8px;
+    }
+    .form-input, .form-select {
+      width: 100%; padding: 13px 16px; border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.05); color: var(--color-text);
+      border: 1px solid var(--color-border); font-size: 0.9rem;
+      font-family: var(--font-base); transition: var(--transition);
+      appearance: none;
+    }
+    [data-theme="light"] .form-input,
+    [data-theme="light"] .form-select { background: rgba(0,0,0,0.04); }
+    .form-input:focus, .form-select:focus {
+      outline: none; border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(72,199,120,0.15);
+    }
+    .form-input.error { border-color: var(--color-rose); box-shadow: 0 0 0 3px rgba(244,63,94,0.12); }
+    .form-error { font-size: 0.75rem; color: var(--color-rose); margin-top: 4px; }
+    .form-hint  { font-size: 0.75rem; color: var(--color-text-dim); margin-top: 4px; }
+    .sim-btn {
+      width: 100%; padding: 16px; border-radius: var(--radius-md);
+      font-size: 1rem; font-weight: 700; letter-spacing: 0.02em;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: #fff; transition: var(--transition);
+      box-shadow: 0 4px 24px rgba(72,199,120,0.3);
+    }
+    .sim-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(72,199,120,0.45); }
+    .sim-btn:active { transform: translateY(0); }
+
+    /* Results */
+    .result-empty {
+      text-align: center; padding: 60px 20px;
+      color: var(--color-text-dim); font-size: 0.9rem;
+    }
+    .result-empty .result-empty-icon { font-size: 3rem; margin-bottom: 12px; }
+    .result-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px; border-radius: var(--radius-md);
+      background: rgba(72,199,120,0.06);
+      border: 1px solid rgba(72,199,120,0.18);
+      margin-bottom: 14px;
+      animation: fadeInUp 0.5s ease both;
+    }
+    .result-card-icon { font-size: 1.8rem; }
+    .result-card-label { font-size: 0.75rem; color: var(--color-text-muted); font-weight: 500; }
+    .result-card-value { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--color-primary); }
+    .result-badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem;
+      font-weight: 700; padding: 3px 10px; border-radius: 99px;
+      background: rgba(72,199,120,0.12); color: var(--color-primary);
+    }
+
+    /* ============================================================
+       SECTION: DASHBOARD
+    ============================================================ */
+    .dashboard-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; margin-bottom: 40px;
+    }
+    .dash-card {
+      padding: 28px; border-radius: var(--radius-lg);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .dash-card:hover { border-color: var(--color-border-hov); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+    .dash-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .dash-card-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .dash-card-icon  { font-size: 1.5rem; }
+    .dash-card-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: var(--color-heading); margin-bottom: 4px; }
+    .dash-card-sub   { font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 16px; }
+    .dash-card-trend { font-size: 0.78rem; font-weight: 600; color: var(--color-primary); }
+    .dash-progress-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 6px; }
+    .dash-bar-track { height: 6px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+    [data-theme="light"] .dash-bar-track { background: rgba(0,0,0,0.07); }
+    .dash-bar-fill { height: 100%; border-radius: 99px; width: 0; transition: width 1.5s cubic-bezier(0.4,0,0.2,1); }
+
+    /* Circular progress */
+    .circular-progress { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+    .circ-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .circ-svg { transform: rotate(-90deg); }
+    .circ-track { fill: none; stroke: rgba(255,255,255,0.06); }
+    [data-theme="light"] .circ-track { stroke: rgba(0,0,0,0.07); }
+    .circ-fill {
+      fill: none; stroke-linecap: round;
+      stroke-dasharray: 220; stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    .circ-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); text-align: center; }
+    .circ-value { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--color-heading); }
+
+    /* ============================================================
+       SECTION: QUIZ
+    ============================================================ */
+    #quiz { background: var(--color-bg2); }
+    .quiz-container {
+      max-width: 720px; margin: 0 auto;
+    }
+    .quiz-card {
+      padding: 40px; border-radius: var(--radius-xl);
+    }
+    .quiz-progress-bar {
+      height: 4px; background: rgba(255,255,255,0.07); border-radius: 99px;
+      overflow: hidden; margin-bottom: 32px;
+    }
+    [data-theme="light"] .quiz-progress-bar { background: rgba(0,0,0,0.08); }
+    .quiz-progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transition: width 0.5s ease;
+    }
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .quiz-counter { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); }
+    .quiz-score-disp { font-size: 0.8rem; font-weight: 700; color: var(--color-primary); }
+    .quiz-question {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
+      color: var(--color-heading); margin-bottom: 28px; line-height: 1.5;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+    .quiz-opt {
+      padding: 16px 20px; border-radius: var(--radius-md);
+      background: var(--color-surface); border: 2px solid var(--color-border);
+      color: var(--color-text); text-align: left; font-size: 0.9rem; font-weight: 500;
+      transition: var(--transition); cursor: pointer;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--color-surface-hov); border-color: var(--color-primary);
+      color: var(--color-heading);
+    }
+    .quiz-opt.correct { background: rgba(72,199,120,0.12); border-color: var(--color-primary); color: var(--color-primary); }
+    .quiz-opt.wrong   { background: rgba(244,63,94,0.10);  border-color: var(--color-rose);    color: var(--color-rose); }
+    .quiz-opt:disabled { cursor: not-allowed; }
+    .quiz-feedback {
+      margin-top: 20px; padding: 14px 18px; border-radius: var(--radius-md);
+      font-size: 0.875rem; font-weight: 600; animation: fadeIn 0.3s ease;
+    }
+    .quiz-feedback.ok  { background: rgba(72,199,120,0.10); color: var(--color-primary); border: 1px solid rgba(72,199,120,0.25); }
+    .quiz-feedback.bad { background: rgba(244,63,94,0.10);  color: var(--color-rose);    border: 1px solid rgba(244,63,94,0.25); }
+    .quiz-nav { display: flex; justify-content: flex-end; margin-top: 24px; }
+    /* Result screen */
+    .quiz-result {
+      text-align: center; padding: 20px 0;
+      animation: fadeInUp 0.5s ease;
+    }
+    .quiz-result-score {
+      font-family: var(--font-display); font-size: 4rem; font-weight: 900;
+      line-height: 1; margin: 16px 0 8px;
+    }
+    .quiz-result-msg { font-size: 1rem; color: var(--color-text-muted); margin-bottom: 28px; }
+    .quiz-stars { font-size: 1.6rem; letter-spacing: 4px; margin-bottom: 16px; }
+
+    /* ============================================================
+       SECTION: TIMELINE
+    ============================================================ */
+    .timeline { position: relative; padding: 20px 0; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, transparent, var(--color-primary), var(--color-accent), transparent);
+      transform: translateX(-50%);
+    }
+    .tl-item {
+      display: flex; align-items: flex-start; gap: 30px;
+      margin-bottom: 50px; position: relative;
+    }
+    .tl-item:nth-child(odd)  { flex-direction: row; }
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+    .tl-content {
+      flex: 1; padding: 28px; border-radius: var(--radius-lg);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .tl-content:hover { border-color: var(--color-border-hov); box-shadow: var(--shadow-glow); }
+    .tl-dot-wrap {
+      position: absolute; left: 50%; top: 28px; transform: translateX(-50%);
+      z-index: 2;
+    }
+    .tl-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(72,199,120,0.2);
+      border: 2px solid var(--color-bg);
+    }
+    .tl-year {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px;
+    }
+    .tl-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--color-heading); margin-bottom: 8px; }
+    .tl-desc  { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.7; }
+    .tl-icon  { font-size: 1.6rem; margin-bottom: 10px; }
+    .tl-spacer { flex: 1; }
+
+    /* ============================================================
+       SECTION: FUTURO 2050
+    ============================================================ */
+    #future {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg2) 100%);
+    }
+    .future-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; margin-top: 50px;
+    }
+    .future-card {
+      padding: 32px 26px; border-radius: var(--radius-lg);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      text-align: center; transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .future-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .future-card:hover::after { opacity: 1; }
+    .future-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-glow), var(--shadow-card); border-color: var(--color-border-hov); }
+    .future-emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .future-card h3 { font-family: var(--font-display); font-weight: 700; color: var(--color-heading); margin-bottom: 10px; }
+    .future-card p  { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.7; }
+
+    .future-hero {
+      text-align: center; margin-bottom: 20px;
+    }
+    .future-year {
+      font-family: var(--font-display); font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, rgba(72,199,120,0.3), rgba(0,212,170,0.15));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scan line effect */
+    .scan-container {
+      position: relative; border-radius: var(--radius-xl); overflow: hidden;
+      margin: 40px 0;
+    }
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+      animation: scanLine 4s linear infinite;
+    }
+
+    /* ============================================================
+       SECTION: FONTES
+    ============================================================ */
+    #sources { background: var(--color-bg2); }
+    .sources-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .source-card {
+      padding: 22px; border-radius: var(--radius-md);
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .source-card:hover { border-color: var(--color-border-hov); }
+    .source-org  { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px; }
+    .source-title { font-size: 0.875rem; font-weight: 600; color: var(--color-heading); margin-bottom: 4px; }
+    .source-desc  { font-size: 0.78rem; color: var(--color-text-muted); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      padding: 60px 0 30px;
+      border-top: 1px solid var(--color-border);
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px;
+    }
+    .footer-brand-name {
+      font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+      color: var(--color-heading); margin-bottom: 10px;
+    }
+    .footer-brand-desc { font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.7; max-width: 260px; }
+    .footer-col-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 16px; }
+    .footer-link { display: block; font-size: 0.85rem; color: var(--color-text-muted); padding: 4px 0; transition: color 0.2s; }
+    .footer-link:hover { color: var(--color-primary); }
+    .footer-bottom {
+      padding-top: 24px; border-top: 1px solid var(--color-border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--color-text-dim); }
+    .footer-badge { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--color-primary); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-top {
+      position: fixed; bottom: 28px; right: 28px; z-index: 500;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: #fff; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(72,199,120,0.35);
+      opacity: 0; pointer-events: none;
+      transition: var(--transition);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(72,199,120,0.5); }
+
+    /* ============================================================
+       READING MODE (TTS indicator)
+    ============================================================ */
+    .tts-active-el {
+      outline: 2px dashed var(--color-primary) !important;
+      outline-offset: 4px;
+      background: rgba(72,199,120,0.05) !important;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-content   { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual    { display: none; }
+      .challenge-grid { grid-template-columns: 1fr; }
+      .sim-layout     { grid-template-columns: 1fr; }
+      .footer-inner   { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 24px; }
+      .tl-item        { flex-direction: column !important; padding-left: 60px; }
+      .tl-dot-wrap    { left: 24px; top: 24px; }
+      .tl-spacer      { display: none; }
+    }
+    @media (max-width: 768px) {
+      :root { --font-size-base: 15px; }
+      .section { padding: 70px 0; }
+      .nav-links, .nav-cta { display: none; }
+      #menu-toggle { display: flex; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .circular-progress { gap: 16px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr; }
+      .quiz-card  { padding: 24px; }
+      .sim-form, .sim-results { padding: 24px; }
+    }
+
+    /* High contrast helper */
+    body.high-contrast {
+      --color-text: #ffffff;
+      --color-text-muted: #d0d0d0;
+      --color-primary: #00ff88;
+      --color-border: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body data-theme="dark" id="body-root">
+
+  <!-- ============================================================
+       ACCESSIBILITY TOOLBAR
+  ============================================================ -->
+  <div id="a11y-bar" role="toolbar" aria-label="Barra de Acessibilidade">
+    <span class="a11y-label" aria-hidden="true">Acessibilidade</span>
+    <button class="a11y-btn" id="btn-theme" aria-label="Alternar modo claro/escuro" title="Tema">🌙 Tema</button>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar" role="navigation" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Agrinho 2026 – Início">
+        <div class="nav-logo-icon" aria-hidden="true">🌱</div>
+        <span>AgroFuturo</span>
+      </a>
+      <ul class="nav-links" role="menubar">
+        <li role="none"><a href="#challenge"  class="nav-link" role="menuitem">Desafio</a></li>
+        <li role="none"><a href="#tech"       class="nav-link" role="menuitem">Tecnologia</a></li>
+        <li role="none"><a href="#simulator"  class="nav-link" role="menuitem">Simulador</a></li>
+        <li role="none"><a href="#dashboard"  class="nav-link" role="menuitem">Dashboard</a></li>
+        <li role="none"><a href="#quiz"       class="nav-link" role="menuitem">Quiz</a></li>
+        <li role="none"><a href="#timeline"   class="nav-link" role="menuitem">Linha do Tempo</a></li>
+        <li role="none"><a href="#future"     class="nav-link" role="menuitem">Futuro 2050</a></li>
+      </ul>
+      <a href="#simulator" class="btn btn-primary nav-cta" aria-label="Experimente o Simulador">Experimente →</a>
+      <button id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <nav id="mobile-menu" aria-label="Menu mobile">
+      <a href="#challenge"  class="mobile-nav-link">🌍 Desafio Global</a>
+      <a href="#tech"       class="mobile-nav-link">🤖 Tecnologia</a>
+      <a href="#simulator"  class="mobile-nav-link">⚙️ Simulador</a>
+      <a href="#dashboard"  class="mobile-nav-link">📊 Dashboard</a>
+      <a href="#quiz"       class="mobile-nav-link">🧠 Quiz</a>
+      <a href="#timeline"   class="mobile-nav-link">📅 Linha do Tempo</a>
+      <a href="#future"     class="mobile-nav-link">🚀 Futuro 2050</a>
+    </nav>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section id="hero" aria-labelledby="hero-title">
+      <canvas id="particles-canvas" aria-hidden="true"></canvas>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-img"></div>
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <!-- Text Side -->
+          <div class="hero-text">
+            <div class="hero-eyebrow">
+              <span class="tag">🌿 Concurso Agrinho 2026</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">
+              <span class="grad-text">Agro Forte,</span><br/>
+              Futuro Sustentável
+            </h1>
+            <p class="hero-description">
+              Equilíbrio entre produção e meio ambiente. Descubra como a tecnologia, inteligência artificial e inovação estão transformando o campo brasileiro — produzindo mais, preservando mais, desperdiçando menos.
+            </p>
+            <div class="hero-actions">
+              <a href="#simulator" class="btn btn-primary" aria-label="Abrir o simulador sustentável">
+                ⚙️ Simular Agora
+              </a>
+              <a href="#challenge" class="btn btn-ghost" aria-label="Conhecer o desafio global">
+                🌍 O Desafio Global
+              </a>
+            </div>
+            <div class="hero-stats" aria-label="Estatísticas do agronegócio sustentável">
+              <div class="hero-stat" role="figure" aria-label="Redução de 40% no uso de água">
+                <div class="hero-stat-num grad-text" data-count="40" data-suffix="%">0%</div>
+                <div class="hero-stat-lbl">Menos água consumida</div>
+              </div>
+              <div class="hero-stat" role="figure" aria-label="Aumento de 65% na produtividade">
+                <div class="hero-stat-num grad-text" data-count="65" data-suffix="%">0%</div>
+                <div class="hero-stat-lbl">Mais produtividade</div>
+              </div>
+              <div class="hero-stat" role="figure" aria-label="Redução de 30% nas emissões de CO2">
+                <div class="hero-stat-num grad-text" data-count="30" data-suffix="%">0%</div>
+                <div class="hero-stat-lbl">Menos emissões CO₂</div>
+              </div>
+            </div>
+          </div>
+          <!-- Visual Side -->
+          <div class="hero-visual" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/34182412/pexels-photo-34182412.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+              alt="Drones agrícolas em campo de produção — tecnologia de precisão"
+              class="hero-drone-img"
+              loading="eager"
+            />
+            <div class="hero-badge hero-badge-1">
+              <div class="badge-dot"></div>
+              IA Monitorando Cultivo
+            </div>
+            <div class="hero-badge hero-badge-2">
+              <div class="badge-dot"></div>
+              Economia Hídrica Ativa
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         O DESAFIO GLOBAL
+    ============================================================ -->
+    <section id="challenge" class="section" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="challenge-grid">
+          <!-- Info Side -->
+          <div class="reveal-left">
+            <span class="tag">🌍 Problema Global</span>
+            <h2 class="section-title" id="challenge-title" style="margin-top:16px">
+              Um planeta,<br/>
+              <span class="grad-text">bilhões de bocas</span>
+            </h2>
+            <p class="section-subtitle" style="margin-bottom:32px">
+              Em 2050, seremos 9,7 bilhões de pessoas. Produzir alimentos para todos sem destruir o planeta é o maior desafio da humanidade. O Brasil tem a missão — e a capacidade — de liderar essa transformação.
+            </p>
+            <div class="challenge-cards">
+              <div class="challenge-card">
+                <div class="challenge-icon challenge-icon-amber" aria-hidden="true">👥</div>
+                <div>
+                  <h4>Crescimento Populacional</h4>
+                  <p>A população mundial deve chegar a 9,7 bilhões até 2050, exigindo 70% mais produção de alimentos em relação a 2010.</p>
+                </div>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-icon challenge-icon-sky" aria-hidden="true">💧</div>
+                <div>
+                  <h4>Escassez Hídrica</h4>
+                  <p>A agricultura consome 70% da água doce mundial. Tecnologias de irrigação inteligente podem reduzir esse consumo em até 50%.</p>
+                </div>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-icon challenge-icon-rose" aria-hidden="true">🌡️</div>
+                <div>
+                  <h4>Mudanças Climáticas</h4>
+                  <p>O setor agropecuário representa 24% das emissões globais de gases de efeito estufa. A agricultura regenerativa pode reverter esse cenário.</p>
+                </div>
+              </div>
+              <div class="challenge-card">
+                <div class="challenge-icon challenge-icon-green" aria-hidden="true">🌿</div>
+                <div>
+                  <h4>Preservação Ambiental</h4>
+                  <p>O Brasil abriga 20% da biodiversidade mundial. Produzir mais nas áreas já cultivadas, preservando biomas, é a chave do equilíbrio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Visual Side -->
+          <div class="challenge-visual reveal-right">
+            <div class="glass" style="padding:32px">
+              <h3 style="font-family:var(--font-display);font-weight:700;color:var(--color-heading);margin-bottom:28px;font-size:1.05rem">
+                📊 Indicadores Críticos Globais
+              </h3>
+              <div class="stat-row">
+                <div class="stat-row-header">
+                  <span class="stat-row-label">🌾 Demanda alimentar global até 2050</span>
+                  <span class="stat-row-val">+70%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Demanda alimentar 70%">
+                  <div class="progress-fill" data-width="70" style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div>
+                </div>
+              </div>
+              <div class="stat-row" style="margin-top:20px">
+                <div class="stat-row-header">
+                  <span class="stat-row-label">💧 Água usada na agricultura mundial</span>
+                  <span class="stat-row-val">70%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Uso de água na agricultura 70%">
+                  <div class="progress-fill" data-width="70" style="background:linear-gradient(90deg,#38bdf8,#0ea5e9)"></div>
+                </div>
+              </div>
+              <div class="stat-row" style="margin-top:20px">
+                <div class="stat-row-header">
+                  <span class="stat-row-label">🌱 Potencial de produção sustentável</span>
+                  <span class="stat-row-val">85%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Potencial de produção sustentável 85%">
+                  <div class="progress-fill" data-width="85"></div>
+                </div>
+              </div>
+              <div class="stat-row" style="margin-top:20px">
+                <div class="stat-row-header">
+                  <span class="stat-row-label">🇧🇷 Área agrícola disponível no Brasil</span>
+                  <span class="stat-row-val">60%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Área agrícola disponível 60%">
+                  <div class="progress-fill" data-width="60" style="background:linear-gradient(90deg,#48c778,#22c55e)"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:32px; display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div style="padding:18px;border-radius:12px;background:rgba(72,199,120,0.07);border:1px solid rgba(72,199,120,0.15);text-align:center">
+                  <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-display);color:var(--color-primary)" data-count="8" data-suffix="°">0°</div>
+                  <div style="font-size:0.72rem;color:var(--color-text-muted);margin-top:4px">Lugar no mundo em<br>exportação de alimentos</div>
+                </div>
+                <div style="padding:18px;border-radius:12px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.15);text-align:center">
+                  <div style="font-size:1.8rem;font-weight:800;font-family:var(--font-display);color:var(--color-sky)" data-count="1" data-suffix="°">0°</div>
+                  <div style="font-size:0.72rem;color:var(--color-text-muted);margin-top:4px">Maior produtor de<br>cana-de-açúcar do mundo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TECNOLOGIA NO CAMPO
+    ============================================================ -->
+    <section id="tech" class="section" aria-labelledby="tech-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">🤖 Inovação</span>
+          <h2 class="section-title" id="tech-title" style="margin-top:14px">Tecnologia<br/><span class="grad-text">Transformando o Campo</span></h2>
+          <p class="section-subtitle">
+            Da semente à colheita, a tecnologia está presente em cada etapa, garantindo mais eficiência, menos desperdício e total respeito ao meio ambiente.
+          </p>
+        </div>
+        <div class="tech-grid">
+          <!-- Card: Drones -->
+          <article class="tech-card reveal delay-1" aria-label="Drones Agrícolas">
+            <div class="tech-card-icon" style="background:rgba(56,189,248,0.12)" aria-hidden="true">🚁</div>
+            <span class="tech-card-tag">Aeronaves Não Tripuladas</span>
+            <h3>Drones Agrícolas</h3>
+            <p>Monitoramento aéreo de lavouras com câmeras multiespectrais, identificando pragas, doenças e deficiências nutricionais com precisão milimétrica.</p>
+            <div class="tech-card-stat">
+              ✅ Reduz aplicação de defensivos em até 60%
+            </div>
+          </article>
+          <!-- Card: IA -->
+          <article class="tech-card reveal delay-2" aria-label="Inteligência Artificial">
+            <div class="tech-card-icon" style="background:rgba(168,85,247,0.12)" aria-hidden="true">🧠</div>
+            <span class="tech-card-tag">Machine Learning</span>
+            <h3>Inteligência Artificial</h3>
+            <p>Algoritmos que analisam dados climáticos, histórico de safras e imagens de satélite para prever colheitas, pragas e tomar decisões autônomas.</p>
+            <div class="tech-card-stat">
+              ✅ Aumenta previsibilidade de safras em 87%
+            </div>
+          </article>
+          <!-- Card: IoT -->
+          <article class="tech-card reveal delay-3" aria-label="Sensores IoT">
+            <div class="tech-card-icon" style="background:rgba(72,199,120,0.12)" aria-hidden="true">📡</div>
+            <span class="tech-card-tag">Internet das Coisas</span>
+            <h3>Sensores IoT</h3>
+            <p>Rede de sensores distribuídos no campo medem temperatura, umidade do solo, pH, nutrientes e condições climáticas em tempo real, 24h por dia.</p>
+            <div class="tech-card-stat">
+              ✅ Dados em tempo real de toda a propriedade
+            </div>
+          </article>
+          <!-- Card: GPS -->
+          <article class="tech-card reveal delay-4" aria-label="GPS Agrícola de Precisão">
+            <div class="tech-card-icon" style="background:rgba(245,158,11,0.12)" aria-hidden="true">🛰️</div>
+            <span class="tech-card-tag">Georreferenciamento</span>
+            <h3>GPS Agrícola</h3>
+            <p>Mapeamento por GPS de alta precisão orienta máquinas e tratores em trajetórias otimizadas, evitando sobreposição e compactação desnecessária do solo.</p>
+            <div class="tech-card-stat">
+              ✅ Economiza até 15% em combustível
+            </div>
+          </article>
+          <!-- Card: Irrigação -->
+          <article class="tech-card reveal delay-5" aria-label="Irrigação Inteligente">
+            <div class="tech-card-icon" style="background:rgba(14,165,233,0.12)" aria-hidden="true">💧</div>
+            <span class="tech-card-tag">Eficiência Hídrica</span>
+            <h3>Irrigação Inteligente</h3>
+            <p>Sistemas automatizados que analisam dados de sensores de umidade e previsão meteorológica para irrigar apenas o necessário, na hora certa e no ponto exato.</p>
+            <div class="tech-card-stat">
+              ✅ Economiza até 50% de água por hectare
+            </div>
+          </article>
+          <!-- Card: Energia -->
+          <article class="tech-card reveal delay-1" aria-label="Energia Renovável no Campo">
+            <div class="tech-card-icon" style="background:rgba(234,179,8,0.12)" aria-hidden="true">☀️</div>
+            <span class="tech-card-tag">Fontes Renováveis</span>
+            <h3>Energia Renovável</h3>
+            <p>Painéis solares e agroenergia transformam a fazenda em produtora de energia limpa, reduzindo custos operacionais e emissões de carbono no campo.</p>
+            <div class="tech-card-stat">
+              ✅ Reduz custos de energia em até 70%
+            </div>
+          </article>
+          <!-- Card: Automação -->
+          <article class="tech-card reveal delay-2" aria-label="Automação e Robótica Rural">
+            <div class="tech-card-icon" style="background:rgba(244,63,94,0.10)" aria-hidden="true">🤖</div>
+            <span class="tech-card-tag">Robótica Rural</span>
+            <h3>Automação Rural</h3>
+            <p>Robôs colhedores, plantadores autônomos e máquinas inteligentes realizam tarefas com precisão sobre-humana, operando 24h sem fadiga e sem erros.</p>
+            <div class="tech-card-stat">
+              ✅ Aumenta eficiência operacional em 3x
+            </div>
+          </article>
+          <!-- Card: Agro Digital -->
+          <article class="tech-card reveal delay-3" aria-label="Agricultura de Precisão">
+            <div class="tech-card-icon" style="background:rgba(0,212,170,0.10)" aria-hidden="true">🗺️</div>
+            <span class="tech-card-tag">Agro Digital</span>
+            <h3>Agricultura de Precisão</h3>
+            <p>Integração de todos os dados agrícolas em plataformas de gestão que geram relatórios, alertas e receituários agronômicos automáticos e personalizados.</p>
+            <div class="tech-card-stat">
+              ✅ Ganho médio de 25% na produtividade
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SIMULADOR SUSTENTÁVEL
+    ============================================================ -->
+    <section id="simulator" class="section" aria-labelledby="sim-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">⚙️ Ferramenta Interativa</span>
+          <h2 class="section-title" id="sim-title" style="margin-top:14px">
+            Simulador<br/><span class="grad-text">Sustentável</span>
+          </h2>
+          <p class="section-subtitle">
+            Insira os dados da sua propriedade e descubra quanto você pode economizar adotando tecnologia no campo. Os resultados são calculados com base em médias do Embrapa e IBGE.
+          </p>
+        </div>
+        <div class="sim-layout">
+          <!-- Form -->
+          <div class="sim-form glass reveal-left">
+            <h3 style="font-family:var(--font-display);font-weight:700;color:var(--color-heading);margin-bottom:24px;font-size:1.1rem">📋 Dados da Propriedade</h3>
+            <form id="sim-form" novalidate aria-label="Formulário do Simulador Sustentável">
+              <div class="form-group">
+                <label class="form-label" for="sim-area">Área plantada (hectares)</label>
+                <input
+                  class="form-input" type="number" id="sim-area"
+                  placeholder="Ex: 50" min="1" max="100000"
+                  aria-describedby="sim-area-hint sim-area-err"
+                  autocomplete="off"
+                />
+                <span class="form-hint" id="sim-area-hint">Informe a área total em hectares (1 a 100.000)</span>
+                <span class="form-error" id="sim-area-err" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sim-water">Consumo de água (m³/hectare/ano)</label>
+                <input
+                  class="form-input" type="number" id="sim-water"
+                  placeholder="Ex: 6000" min="100" max="50000"
+                  aria-describedby="sim-water-hint sim-water-err"
+                  autocomplete="off"
+                />
+                <span class="form-hint" id="sim-water-hint">Média nacional: 5.000–7.000 m³/ha/ano</span>
+                <span class="form-error" id="sim-water-err" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sim-prod">Produção anual (toneladas/hectare)</label>
+                <input
+                  class="form-input" type="number" id="sim-prod"
+                  placeholder="Ex: 3.5" min="0.1" max="500" step="0.1"
+                  aria-describedby="sim-prod-hint sim-prod-err"
+                  autocomplete="off"
+                />
+                <span class="form-hint" id="sim-prod-hint">Média soja: 3,5 t/ha | Milho: 6,0 t/ha</span>
+                <span class="form-error" id="sim-prod-err" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sim-tech">Nível de tecnologia atual</label>
+                <select class="form-select" id="sim-tech" aria-describedby="sim-tech-hint">
+                  <option value="">Selecione o nível atual...</option>
+                  <option value="1">🌾 Tradicional (sem tecnologia)</option>
+                  <option value="2">🚜 Mecanizado (máquinas básicas)</option>
+                  <option value="3">📡 Digitalizado (GPS e sensores)</option>
+                  <option value="4">🤖 Inteligente (IA e automação)</option>
+                </select>
+                <span class="form-hint" id="sim-tech-hint">O nível tecnológico atual influencia os ganhos projetados</span>
+                <span class="form-error" id="sim-tech-err" role="alert" aria-live="polite"></span>
+              </div>
+              <button type="submit" class="sim-btn" id="sim-submit" aria-label="Calcular simulação sustentável">
+                ⚡ Calcular Sustentabilidade
+              </button>
+            </form>
+          </div>
+          <!-- Results -->
+          <div class="sim-results glass reveal-right" id="sim-results-panel" aria-live="polite" aria-label="Resultados da simulação">
+            <h3 style="font-family:var(--font-display);font-weight:700;color:var(--color-heading);margin-bottom:24px;font-size:1.1rem">📊 Resultados da Simulação</h3>
+            <div id="sim-results-content">
+              <div class="result-empty">
+                <div class="result-empty-icon" aria-hidden="true">🌱</div>
+                <p>Preencha o formulário ao lado e clique em <strong>Calcular</strong> para ver seu potencial sustentável.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DASHBOARD INTERATIVO
+    ============================================================ -->
+    <section id="dashboard" class="section" aria-labelledby="dash-title" style="background:var(--color-bg2)">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">📊 Dashboard</span>
+          <h2 class="section-title" id="dash-title" style="margin-top:14px">
+            Painel de<br/><span class="grad-text">Sustentabilidade</span>
+          </h2>
+          <p class="section-subtitle">
+            Indicadores em tempo real do agronegócio sustentável brasileiro. Dados inspirados em relatórios da Embrapa, MAPA e IBGE.
+          </p>
+        </div>
+        <div class="dashboard-grid">
+          <!-- Card 1: Água -->
+          <div class="dash-card reveal delay-1">
+            <div class="dash-card-header">
+              <span class="dash-card-label">Economia Hídrica</span>
+              <span class="dash-card-icon" aria-hidden="true">💧</span>
+            </div>
+            <div class="dash-card-value" data-count="2.4" data-suffix=" bi m³">0</div>
+            <div class="dash-card-sub">metros cúbicos economizados/ano com irrigação de precisão</div>
+            <div class="dash-progress-label">
+              <span>Eficiência atual</span><span>78%</span>
+            </div>
+            <div class="dash-bar-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Eficiência hídrica 78%">
+              <div class="dash-bar-fill" data-width="78" style="background:linear-gradient(90deg,#38bdf8,#0284c7)"></div>
+            </div>
+            <div class="dash-card-trend">↑ 12% em relação ao ano anterior</div>
+          </div>
+          <!-- Card 2: Energia -->
+          <div class="dash-card reveal delay-2">
+            <div class="dash-card-header">
+              <span class="dash-card-label">Eficiência Energética</span>
+              <span class="dash-card-icon" aria-hidden="true">⚡</span>
+            </div>
+            <div class="dash-card-value" data-count="67" data-suffix="%">0%</div>
+            <div class="dash-card-sub">das fazendas de precisão reduziram consumo energético</div>
+            <div class="dash-progress-label">
+              <span>Meta 2026</span><span>80%</span>
+            </div>
+            <div class="dash-bar-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Eficiência energética 67%">
+              <div class="dash-bar-fill" data-width="67" style="background:linear-gradient(90deg,#facc15,#f59e0b)"></div>
+            </div>
+            <div class="dash-card-trend">↑ 8% em relação ao ano anterior</div>
+          </div>
+          <!-- Card 3: Produtividade -->
+          <div class="dash-card reveal delay-3">
+            <div class="dash-card-header">
+              <span class="dash-card-label">Produtividade Média</span>
+              <span class="dash-card-icon" aria-hidden="true">🌾</span>
+            </div>
+            <div class="dash-card-value" data-count="34" data-suffix="%">0%</div>
+            <div class="dash-card-sub">de aumento médio com agricultura de precisão</div>
+            <div class="dash-progress-label">
+              <span>Adoção tecnológica</span><span>55%</span>
+            </div>
+            <div class="dash-bar-track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Adoção tecnológica 55%">
+              <div class="dash-bar-fill" data-width="55" style="background:linear-gradient(90deg,#48c778,#22c55e)"></div>
+            </div>
+            <div class="dash-card-trend">↑ 22% em relação ao ano anterior</div>
+          </div>
+          <!-- Card 4: CO2 -->
+          <div class="dash-card reveal delay-4">
+            <div class="dash-card-header">
+              <span class="dash-card-label">Redução de CO₂</span>
+              <span class="dash-card-icon" aria-hidden="true">🌿</span>
+            </div>
+            <div class="dash-card-value" data-count="1.8" data-suffix=" mt">0</div>
+            <div class="dash-card-sub">megatoneladas de CO₂ evitadas com agropecuária de baixo carbono</div>
+            <div class="dash-progress-label">
+              <span>Meta net zero 2030</span><span>62%</span>
+            </div>
+            <div class="dash-bar-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Redução de CO2 62%">
+              <div class="dash-bar-fill" data-width="62" style="background:linear-gradient(90deg,#00d4aa,#0d9488)"></div>
+            </div>
+            <div class="dash-card-trend">↑ 18% em relação ao ano anterior</div>
+          </div>
+        </div>
+
+        <!-- Circular Progress -->
+        <div class="glass" style="padding:36px" aria-label="Indicadores circulares de sustentabilidade">
+          <h3 style="font-family:var(--font-display);font-weight:700;color:var(--color-heading);text-align:center;margin-bottom:8px">Índices de Sustentabilidade Agro 2026</h3>
+          <p style="text-align:center;font-size:0.85rem;color:var(--color-text-muted);margin-bottom:28px">Baseado em dados consolidados do setor agropecuário brasileiro</p>
+          <div class="circular-progress">
+            <div class="circ-item">
+              <svg width="80" height="80" class="circ-svg" aria-hidden="true">
+                <circle class="circ-track" cx="40" cy="40" r="35" stroke-width="6"/>
+                <circle class="circ-fill" cx="40" cy="40" r="35" stroke-width="6" stroke="#38bdf8" data-perc="82"/>
+              </svg>
+              <div class="circ-value">82%</div>
+              <div class="circ-label">Uso Racional<br/>da Água</div>
+            </div>
+            <div class="circ-item">
+              <svg width="80" height="80" class="circ-svg" aria-hidden="true">
+                <circle class="circ-track" cx="40" cy="40" r="35" stroke-width="6"/>
+                <circle class="circ-fill" cx="40" cy="40" r="35" stroke-width="6" stroke="#48c778" data-perc="91"/>
+              </svg>
+              <div class="circ-value">91%</div>
+              <div class="circ-label">Preservação<br/>da Biodiversidade</div>
+            </div>
+            <div class="circ-item">
+              <svg width="80" height="80" class="circ-svg" aria-hidden="true">
+                <circle class="circ-track" cx="40" cy="40" r="35" stroke-width="6"/>
+                <circle class="circ-fill" cx="40" cy="40" r="35" stroke-width="6" stroke="#f59e0b" data-perc="74"/>
+              </svg>
+              <div class="circ-value">74%</div>
+              <div class="circ-label">Energia<br/>Renovável</div>
+            </div>
+            <div class="circ-item">
+              <svg width="80" height="80" class="circ-svg" aria-hidden="true">
+                <circle class="circ-track" cx="40" cy="40" r="35" stroke-width="6"/>
+                <circle class="circ-fill" cx="40" cy="40" r="35" stroke-width="6" stroke="#a855f7" data-perc="68"/>
+              </svg>
+              <div class="circ-value">68%</div>
+              <div class="circ-label">Adoção de<br/>IA no Campo</div>
+            </div>
+            <div class="circ-item">
+              <svg width="80" height="80" class="circ-svg" aria-hidden="true">
+                <circle class="circ-track" cx="40" cy="40" r="35" stroke-width="6"/>
+                <circle class="circ-fill" cx="40" cy="40" r="35" stroke-width="6" stroke="#00d4aa" data-perc="88"/>
+              </svg>
+              <div class="circ-value">88%</div>
+              <div class="circ-label">Solo Saudável<br/>&amp; Nutrido</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         QUIZ EDUCATIVO
+    ============================================================ -->
+    <section id="quiz" class="section" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">🧠 Quiz Educativo</span>
+          <h2 class="section-title" id="quiz-title" style="margin-top:14px">
+            Teste seu<br/><span class="grad-text">Conhecimento</span>
+          </h2>
+          <p class="section-subtitle">
+            Responda 10 perguntas sobre meio ambiente, tecnologia agrícola e sustentabilidade. Descubra seu nível de conhecimento!
+          </p>
+        </div>
+        <div class="quiz-container">
+          <div class="quiz-card glass reveal" id="quiz-card" role="region" aria-label="Quiz educativo interativo">
+            <div id="quiz-inner">
+              <!-- Preenchido pelo JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LINHA DO TEMPO
+    ============================================================ -->
+    <section id="timeline" class="section" aria-labelledby="tl-title" style="background:var(--color-bg2)">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">📅 Evolução</span>
+          <h2 class="section-title" id="tl-title" style="margin-top:14px">
+            A Jornada da<br/><span class="grad-text">Agricultura</span>
+          </h2>
+          <p class="section-subtitle">Da enxada ao drone — a incrível evolução da produção agrícola ao longo dos séculos, até o futuro que estamos construindo.</p>
+        </div>
+        <div class="timeline" role="list" aria-label="Linha do tempo da agricultura">
+          <div class="tl-item reveal" role="listitem">
+            <div class="tl-content">
+              <div class="tl-icon" aria-hidden="true">🌾</div>
+              <div class="tl-year">Antes de 1850</div>
+              <h3 class="tl-title">Agricultura Tradicional</h3>
+              <p class="tl-desc">Baseada em força humana e animal, uso de ferramentas manuais como arado, enxada e foice. Produção limitada, dependente das chuvas e do conhecimento empírico passado de geração em geração.</p>
+            </div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot"></div></div>
+            <div class="tl-spacer"></div>
+          </div>
+          <div class="tl-item reveal delay-1" role="listitem">
+            <div class="tl-spacer"></div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <div class="tl-icon" aria-hidden="true">🚜</div>
+              <div class="tl-year">1850–1960</div>
+              <h3 class="tl-title">Mecanização Agrícola</h3>
+              <p class="tl-desc">Revolução industrial chega ao campo com tratores, colhedoras e implementos mecânicos. Produção em escala cresce exponencialmente. Insumos químicos surgem e transformam a produtividade.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal delay-2" role="listitem">
+            <div class="tl-content">
+              <div class="tl-icon" aria-hidden="true">💻</div>
+              <div class="tl-year">1960–2000</div>
+              <h3 class="tl-title">Revolução Verde & Digitalização</h3>
+              <p class="tl-desc">Melhoramento genético, pesticidas e fertilizantes multiplicam a produção. Computadores chegam à gestão rural. GPS e sistemas de informação geográfica começam a ser aplicados.</p>
+            </div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot"></div></div>
+            <div class="tl-spacer"></div>
+          </div>
+          <div class="tl-item reveal delay-3" role="listitem">
+            <div class="tl-spacer"></div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot"></div></div>
+            <div class="tl-content">
+              <div class="tl-icon" aria-hidden="true">📡</div>
+              <div class="tl-year">2000–2020</div>
+              <h3 class="tl-title">Agricultura Digital e de Precisão</h3>
+              <p class="tl-desc">Drones, sensores IoT, big data e conectividade 4G chegam ao campo. Tomada de decisão baseada em dados. Mapeamento preciso de propriedades e aplicação localizada de insumos.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal delay-4" role="listitem">
+            <div class="tl-content">
+              <div class="tl-icon" aria-hidden="true">🤖</div>
+              <div class="tl-year">2020–2030</div>
+              <h3 class="tl-title">Agricultura Inteligente (Agro 4.0)</h3>
+              <p class="tl-desc">Inteligência Artificial, Machine Learning, robótica, satélites de alta resolução e 5G integram um ecossistema de dados que opera a fazenda de forma autônoma e preditiva.</p>
+            </div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot"></div></div>
+            <div class="tl-spacer"></div>
+          </div>
+          <div class="tl-item reveal delay-5" role="listitem">
+            <div class="tl-spacer"></div>
+            <div class="tl-dot-wrap" aria-hidden="true"><div class="tl-dot" style="background:linear-gradient(135deg,var(--color-primary),var(--color-accent));box-shadow:0 0 20px rgba(72,199,120,0.5)"></div></div>
+            <div class="tl-content" style="border-color:rgba(72,199,120,0.3);background:rgba(72,199,120,0.05)">
+              <div class="tl-icon" aria-hidden="true">🌍</div>
+              <div class="tl-year">2030–2050 e além</div>
+              <h3 class="tl-title" style="color:var(--color-primary)">Futuro Sustentável</h3>
+              <p class="tl-desc">Fazendas totalmente autônomas, regeneração ambiental integrada à produção, biofábricas e alimentação cultivada em laboratório coexistem com o campo natural. Carbono negativo, água reutilizada e biodiversidade restaurada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FUTURO 2050
+    ============================================================ -->
+    <section id="future" class="section" aria-labelledby="future-title">
+      <div class="container">
+        <div class="future-hero reveal">
+          <span class="tag">🚀 Visão Futurista</span>
+          <div class="future-year" aria-hidden="true">2050</div>
+          <h2 class="section-title" id="future-title">O Campo do Futuro</h2>
+          <p class="section-subtitle" style="margin:0 auto">
+            Em 2050, a agricultura será irreconhecível. Fazendas autônomas, IA avançada, robótica de precisão e práticas regenerativas vão garantir alimentação para toda a humanidade sem destruir o planeta.
+          </p>
+        </div>
+        <div class="scan-container glass" aria-hidden="true">
+          <div class="scan-line"></div>
+          <img
+            src="https://images.pexels.com/photos/34182370/pexels-photo-34182370.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"
+            alt="Drone de alta tecnologia em operação sobre lavoura verde — visão do futuro da agricultura"
+            style="width:100%;height:300px;object-fit:cover;border-radius:var(--radius-xl);opacity:0.8"
+            loading="lazy"
+          />
+        </div>
+        <div class="future-grid">
+          <div class="future-card reveal delay-1">
+            <span class="future-emoji" aria-hidden="true">🏭</span>
+            <h3>Fazendas Verticais</h3>
+            <p>Arranha-céus agrícolas produzem alimentos em centros urbanos, com LEDs e hidroponia, usando 95% menos água e zero agrotóxicos.</p>
+          </div>
+          <div class="future-card reveal delay-2">
+            <span class="future-emoji" aria-hidden="true">🧬</span>
+            <h3>Bioengenharia Vegetal</h3>
+            <p>Plantas editadas geneticamente são mais nutritivas, resistentes à seca e produzem o dobro com metade dos recursos naturais.</p>
+          </div>
+          <div class="future-card reveal delay-3">
+            <span class="future-emoji" aria-hidden="true">🤖</span>
+            <h3>Robótica Autônoma</h3>
+            <p>Robôs agrícolas plantam, monitoram, tratam e colhem sem intervenção humana, operando 24h com precisão nanométrica.</p>
+          </div>
+          <div class="future-card reveal delay-4">
+            <span class="future-emoji" aria-hidden="true">🌊</span>
+            <h3>Aquacultura Inteligente</h3>
+            <p>Fazendas marinhas monitoradas por IA produzem proteína sustentável nos oceanos, aliviando a pressão sobre a terra firme.</p>
+          </div>
+          <div class="future-card reveal delay-5">
+            <span class="future-emoji" aria-hidden="true">☀️</span>
+            <h3>Agrovoltaica</h3>
+            <p>Painéis solares acima das lavouras geram energia e protegem as plantas, dobrando o uso da mesma área de terra.</p>
+          </div>
+          <div class="future-card reveal delay-1">
+            <span class="future-emoji" aria-hidden="true">🌿</span>
+            <h3>Agricultura Regenerativa</h3>
+            <p>O campo se torna sumidouro de carbono — absorvendo CO₂ da atmosfera enquanto produz alimentos em abundância.</p>
+          </div>
+          <div class="future-card reveal delay-2">
+            <span class="future-emoji" aria-hidden="true">🛸</span>
+            <h3>Satélites de IA</h3>
+            <p>Constelações de satélites monitoram cada palmo de terra cultivável do planeta, alertando para ameaças antes que aconteçam.</p>
+          </div>
+          <div class="future-card reveal delay-3">
+            <span class="future-emoji" aria-hidden="true">💧</span>
+            <h3>Ciclo Hídrico Fechado</h3>
+            <p>Sistemas de captação, purificação e reuso de água criam ciclos hidrológicos fechados nas fazendas, zerando o desperdício.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FONTES E REFERÊNCIAS
+    ============================================================ -->
+    <section id="sources" class="section-sm" aria-labelledby="sources-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="tag">📚 Referências</span>
+          <h2 class="section-title" id="sources-title" style="margin-top:14px;font-size:clamp(1.5rem,3vw,2.2rem)">
+            Fontes &amp; Referências
+          </h2>
+          <p class="section-subtitle">Dados inspirados em publicações e relatórios de instituições de referência no Brasil e no mundo.</p>
+        </div>
+        <div class="sources-grid">
+          <div class="source-card reveal delay-1">
+            <div class="source-org">Embrapa</div>
+            <div class="source-title">Anuário Brasileiro de Tecnologia Agrícola 2024</div>
+            <div class="source-desc">Dados sobre produtividade, adoção de tecnologia e agricultura de precisão no Brasil.</div>
+          </div>
+          <div class="source-card reveal delay-2">
+            <div class="source-org">IBGE</div>
+            <div class="source-title">Censo Agropecuário 2023</div>
+            <div class="source-desc">Levantamento nacional sobre uso da terra, recursos hídricos e perfil dos produtores rurais.</div>
+          </div>
+          <div class="source-card reveal delay-3">
+            <div class="source-org">MAPA</div>
+            <div class="source-title">Plano Setorial de Adaptação à Mudança do Clima</div>
+            <div class="source-desc">Estratégias do Ministério da Agricultura para sustentabilidade e baixo carbono no agro.</div>
+          </div>
+          <div class="source-card reveal delay-4">
+            <div class="source-org">FAO / ONU</div>
+            <div class="source-title">The Future of Food and Agriculture 2022</div>
+            <div class="source-desc">Projeções globais sobre demanda alimentar, escassez hídrica e impacto climático na produção.</div>
+          </div>
+          <div class="source-card reveal delay-5">
+            <div class="source-org">CNA Brasil</div>
+            <div class="source-title">Agro é Tech — Relatório de Inovação 2024</div>
+            <div class="source-desc">Panorama da adoção de tecnologias disruptivas no campo brasileiro e perspectivas de crescimento.</div>
+          </div>
+          <div class="source-card reveal delay-1">
+            <div class="source-org">SEAB-PR / Agrinho</div>
+            <div class="source-title">Programa Agrinho 2026 — Tema Oficial</div>
+            <div class="source-desc">"Agro Forte, Futuro Sustentável: equilíbrio entre produção e meio ambiente." Governo do Paraná.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">🌱 AgroFuturo — Agrinho 2026</div>
+          <p class="footer-brand-desc">Um projeto sobre o equilíbrio entre a produção agrícola e a preservação do meio ambiente, demonstrando o poder da tecnologia e da inovação no campo brasileiro.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Seções</div>
+          <a href="#challenge"  class="footer-link">Desafio Global</a>
+          <a href="#tech"       class="footer-link">Tecnologia</a>
+          <a href="#simulator"  class="footer-link">Simulador</a>
+          <a href="#dashboard"  class="footer-link">Dashboard</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Aprender</div>
+          <a href="#quiz"     class="footer-link">Quiz Educativo</a>
+          <a href="#timeline" class="footer-link">Linha do Tempo</a>
+          <a href="#future"   class="footer-link">Futuro 2050</a>
+          <a href="#sources"  class="footer-link">Referências</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Tema Oficial</div>
+          <p style="font-size:0.82rem;color:var(--color-text-muted);line-height:1.7">
+            <em>"Agro Forte, Futuro Sustentável: equilíbrio entre produção e meio ambiente"</em>
+            <br/><br/>Concurso Agrinho 2026<br/>Programa Agrinho — SEAB/PR
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 AgroFuturo. Projeto para o Concurso Agrinho 2026 — Paraná, Brasil.</p>
+        <div class="footer-badge" aria-label="Feito com tecnologia e amor pelo meio ambiente">
+          <span aria-hidden="true">🌿</span> Feito com tecnologia &amp; amor pelo meio ambiente
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Voltar ao topo da página" title="Topo">↑</button>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ============================================================
+       UTILITÁRIO: Seletor DOM
+    ============================================================ */
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    /* ============================================================
+       MÓDULO: ACESSIBILIDADE
+    ============================================================ */
+    const A11y = (() => {
+      const htmlEl  = document.documentElement;
+      let darkMode  = true;
+
+      const toggleTheme = () => {
+        darkMode = !darkMode;
+        htmlEl.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+        $('#btn-theme').textContent = darkMode ? '🌙 Tema' : '☀️ Tema';
+        $('#btn-theme').classList.toggle('active', !darkMode);
+        localStorage.setItem('agro-theme', darkMode ? 'dark' : 'light');
+      };
+
+      const init = () => {
+        const savedTheme = localStorage.getItem('agro-theme');
+        if (savedTheme) {
+          darkMode = savedTheme === 'dark';
+          htmlEl.setAttribute('data-theme', savedTheme);
+          $('#btn-theme').textContent = darkMode ? '🌙 Tema' : '☀️ Tema';
+          $('#btn-theme').classList.toggle('active', !darkMode);
+        }
+        $('#btn-theme').addEventListener('click', toggleTheme);
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: NAVEGAÇÃO
+    ============================================================ */
+    const Navigation = (() => {
+      const navbar      = $('#navbar');
+      const menuToggle  = $('#menu-toggle');
+      const mobileMenu  = $('#mobile-menu');
+      let   menuOpen    = false;
+
+      const toggleMenu = () => {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle('open', menuOpen);
+        menuToggle.setAttribute('aria-expanded', menuOpen);
+      };
+
+      const handleScroll = () => {
+        const scrolled = window.scrollY > 60;
+        navbar.classList.toggle('scrolled', scrolled);
+        const backTop = $('#back-top');
+        backTop.classList.toggle('visible', window.scrollY > 300);
+      };
+
+      const init = () => {
+        menuToggle.addEventListener('click', toggleMenu);
+        $$('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        $('#back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: SCROLL REVEAL & CONTADORES
+    ============================================================ */
+    const ScrollAnimations = (() => {
+      let progressAnimated = false;
+
+      /* Animate numeric counters */
+      const animateCounter = (el) => {
+        const target  = parseFloat(el.dataset.count);
+        const suffix  = el.dataset.suffix || '';
+        const isFloat = !Number.isInteger(target);
+        const duration = 1800;
+        const start    = performance.now();
+
+        const step = (now) => {
+          const elapsed  = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const ease     = 1 - Math.pow(1 - progress, 3);
+          const current  = target * ease;
+          el.textContent = (isFloat ? current.toFixed(1) : Math.round(current)) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      /* Animate progress bars */
+      const animateBars = () => {
+        $$('.progress-fill, .dash-bar-fill').forEach(bar => {
+          const w = bar.dataset.width;
+          if (w) bar.style.width = w + '%';
+        });
+      };
+
+      /* Animate circular progress */
+      const animateCircles = () => {
+        $$('.circ-fill').forEach(circle => {
+          const perc   = parseFloat(circle.dataset.perc) / 100;
+          const circum = 2 * Math.PI * 35;
+          const offset = circum * (1 - perc);
+          circle.style.strokeDasharray  = circum;
+          circle.style.strokeDashoffset = offset;
+        });
+      };
+
+      const init = () => {
+        const revealEls = $$('.reveal, .reveal-left, .reveal-right');
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+
+            /* Trigger counters inside revealed elements */
+            $$('[data-count]', entry.target).forEach(animateCounter);
+
+            /* Trigger bars once */
+            if (!progressAnimated && entry.target.closest('#challenge, #dashboard')) {
+              progressAnimated = true;
+              setTimeout(animateBars, 300);
+              setTimeout(animateCircles, 500);
+            }
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.15 });
+
+        revealEls.forEach(el => observer.observe(el));
+
+        /* Hero counter */
+        const heroObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            $$('[data-count]', entry.target).forEach(animateCounter);
+            heroObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.5 });
+        const heroStats = $('.hero-stats');
+        if (heroStats) heroObserver.observe(heroStats);
+
+        /* Standalone dashboard cards */
+        const dashObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            animateBars();
+            animateCircles();
+            $$('[data-count]', entry.target.closest('section')).forEach(animateCounter);
+            dashObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.2 });
+        const dashSection = $('#dashboard');
+        if (dashSection) dashObserver.observe(dashSection);
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: PARTÍCULAS (Hero Canvas)
+    ============================================================ */
+    const Particles = (() => {
+      const canvas = $('#particles-canvas');
+      const ctx    = canvas ? canvas.getContext('2d') : null;
+      let   particles = [];
+      let   animId;
+
+      const resize = () => {
+        if (!canvas) return;
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+
+      const createParticle = () => ({
+        x:     Math.random() * (canvas ? canvas.width  : 1920),
+        y:     Math.random() * (canvas ? canvas.height : 1080),
+        vx:    (Math.random() - 0.5) * 0.4,
+        vy:    -(Math.random() * 0.5 + 0.2),
+        size:  Math.random() * 2 + 0.5,
+        alpha: Math.random() * 0.5 + 0.1,
+        color: Math.random() > 0.5 ? '72,199,120' : '0,212,170',
+      });
+
+      const draw = () => {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.x += p.vx; p.y += p.vy;
+          p.alpha -= 0.001;
+          if (p.y < 0 || p.alpha <= 0) particles[i] = createParticle();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+          ctx.fill();
+        });
+        /* Draw connections */
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx   = particles[i].x - particles[j].x;
+            const dy   = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 100) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(72,199,120,${0.06 * (1 - dist / 100)})`;
+              ctx.stroke();
+            }
+          }
+        }
+        animId = requestAnimationFrame(draw);
+      };
+
+      const init = () => {
+        if (!canvas) return;
+        resize();
+        particles = Array.from({ length: 60 }, createParticle);
+        draw();
+        window.addEventListener('resize', resize, { passive: true });
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: SIMULADOR SUSTENTÁVEL
+    ============================================================ */
+    const Simulator = (() => {
+      /* Fatores de melhoria por nível tecnológico */
+      const TECH_FACTORS = {
+        '1': { waterSave: 0.15, wasteSave: 0.10, prodGain: 0.10, label: 'Tradicional' },
+        '2': { waterSave: 0.25, wasteSave: 0.20, prodGain: 0.20, label: 'Mecanizado' },
+        '3': { waterSave: 0.40, wasteSave: 0.35, prodGain: 0.35, label: 'Digitalizado' },
+        '4': { waterSave: 0.55, wasteSave: 0.50, prodGain: 0.55, label: 'Inteligente' },
+      };
+
+      /* --- Validação de campo individual --- */
+      const validateField = (inputEl, errEl, { min, max, label }) => {
+        const val = parseFloat(inputEl.value);
+        inputEl.classList.remove('error');
+        errEl.textContent = '';
+
+        if (inputEl.value.trim() === '') {
+          inputEl.classList.add('error');
+          errEl.textContent = `${label} é obrigatório.`;
+          return false;
+        }
+        if (isNaN(val)) {
+          inputEl.classList.add('error');
+          errEl.textContent = `${label} deve ser um número válido.`;
+          return false;
+        }
+        if (val < min) {
+          inputEl.classList.add('error');
+          errEl.textContent = `${label} deve ser no mínimo ${min}.`;
+          return false;
+        }
+        if (val > max) {
+          inputEl.classList.add('error');
+          errEl.textContent = `${label} deve ser no máximo ${max.toLocaleString('pt-BR')}.`;
+          return false;
+        }
+        return true;
+      };
+
+      /* --- Calcular resultados --- */
+      const calculate = ({ area, water, prod, tech }) => {
+        const factor = TECH_FACTORS[tech];
+        const totalWaterYear     = area * water;
+        const waterSaved         = totalWaterYear * factor.waterSave;
+        const wasteSaved         = totalWaterYear * 0.15 * factor.wasteSave;
+        const currentProd        = area * prod;
+        const prodGain           = currentProd * factor.prodGain;
+        const co2Reduced         = area * 0.4 * (parseFloat(tech) / 4);
+        const sustainScore       = Math.round(40 + (parseFloat(tech) - 1) * 18);
+        return { waterSaved, wasteSaved, currentProd, prodGain, co2Reduced, sustainScore, factor };
+      };
+
+      /* --- Render resultados --- */
+      const renderResults = (data) => {
+        const panel = $('#sim-results-content');
+        const { waterSaved, wasteSaved, currentProd, prodGain, co2Reduced, sustainScore, factor } = data;
+
+        const fmt = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+
+        panel.innerHTML = `
+          <div style="margin-bottom:18px">
+            <span class="tag">Nível: ${factor.label}</span>
+            <span class="result-badge" style="margin-left:8px">🏆 Score: ${sustainScore}/100</span>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon" aria-hidden="true">💧</div>
+            <div>
+              <div class="result-card-label">Economia de Água / Ano</div>
+              <div class="result-card-value">${fmt(waterSaved)} m³</div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon" aria-hidden="true">♻️</div>
+            <div>
+              <div class="result-card-label">Redução de Desperdício Hídrico</div>
+              <div class="result-card-value">${fmt(wasteSaved)} m³</div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon" aria-hidden="true">🌾</div>
+            <div>
+              <div class="result-card-label">Ganho de Produção / Ano</div>
+              <div class="result-card-value">+${fmt(prodGain)} toneladas</div>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon" aria-hidden="true">🌿</div>
+            <div>
+              <div class="result-card-label">CO₂ Evitado (estimativa)</div>
+              <div class="result-card-value">${fmt(co2Reduced)} toneladas</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:16px;border-radius:12px;background:rgba(72,199,120,0.06);border:1px solid rgba(72,199,120,0.15)">
+            <div style="font-size:0.78rem;font-weight:600;color:var(--color-text-muted);margin-bottom:8px">Índice de Sustentabilidade</div>
+            <div style="height:8px;background:rgba(255,255,255,0.07);border-radius:99px;overflow:hidden;margin-bottom:8px">
+              <div style="height:100%;width:${sustainScore}%;background:linear-gradient(90deg,var(--color-primary),var(--color-accent));border-radius:99px;transition:width 1.5s ease"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--color-text-muted)">
+              <span>0</span><span style="color:var(--color-primary);font-weight:700">${sustainScore}/100</span><span>100</span>
+            </div>
+          </div>
+          <p style="font-size:0.72rem;color:var(--color-text-dim);margin-top:14px;line-height:1.6">
+            * Estimativas baseadas em médias do setor (Embrapa, IBGE). Resultados reais variam conforme tipo de cultura, clima e manejo.
+          </p>
+        `;
+      };
+
+      /* --- Submit handler --- */
+      const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const areaEl    = $('#sim-area');
+        const waterEl   = $('#sim-water');
+        const prodEl    = $('#sim-prod');
+        const techEl    = $('#sim-tech');
+
+        const v1 = validateField(areaEl,  $('#sim-area-err'),  { min: 1,   max: 100000, label: 'Área plantada' });
+        const v2 = validateField(waterEl, $('#sim-water-err'), { min: 100, max: 50000,  label: 'Consumo de água' });
+        const v3 = validateField(prodEl,  $('#sim-prod-err'),  { min: 0.1, max: 500,    label: 'Produção anual' });
+
+        /* Validate select */
+        const techErrEl = $('#sim-tech-err');
+        techErrEl.textContent = '';
+        if (!techEl.value) {
+          techErrEl.textContent = 'Selecione o nível de tecnologia.';
+          return;
+        }
+
+        if (!v1 || !v2 || !v3) return;
+
+        const results = calculate({
+          area:  parseFloat(areaEl.value),
+          water: parseFloat(waterEl.value),
+          prod:  parseFloat(prodEl.value),
+          tech:  techEl.value,
+        });
+
+        renderResults(results);
+
+        /* Scroll to results on mobile */
+        if (window.innerWidth < 768) {
+          $('#sim-results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      const init = () => {
+        const form = $('#sim-form');
+        if (form) form.addEventListener('submit', handleSubmit);
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: QUIZ EDUCATIVO
+    ============================================================ */
+    const Quiz = (() => {
+      const QUESTIONS = [
+        {
+          q: '🌍 Qual é a principal causa do aumento das emissões de gases de efeito estufa na agricultura?',
+          opts: ['Uso de sementes melhoradas', 'Desmatamento e pecuária extensiva', 'Uso de drones agrícolas', 'Agricultura vertical'],
+          correct: 1,
+          explain: 'O desmatamento e a pecuária extensiva são as maiores fontes de emissões no setor agropecuário mundial.'
+        },
+        {
+          q: '💧 Qual tecnologia pode reduzir o consumo de água na agricultura em até 50%?',
+          opts: ['Aração profunda do solo', 'Irrigação por superfície', 'Irrigação por gotejamento inteligente', 'Plantio direto'],
+          correct: 2,
+          explain: 'A irrigação por gotejamento com sensores IoT aplica água apenas onde e quando necessário, economizando até 50%.'
+        },
+        {
+          q: '🤖 O que é Agricultura de Precisão?',
+          opts: [
+            'Uso de agrotóxicos em maior quantidade',
+            'Aplicação de insumos de forma uniforme em toda a lavoura',
+            'Uso de tecnologia para aplicar insumos na dose certa, no lugar certo e na hora certa',
+            'Plantio manual com maior cuidado'
+          ],
+          correct: 2,
+          explain: 'Agricultura de Precisão usa GPS, sensores e IA para otimizar o uso de insumos, reduzindo custos e impacto ambiental.'
+        },
+        {
+          q: '🇧🇷 Qual percentual da área agrícola mundial o Brasil representa?',
+          opts: ['Menos de 1%', 'Cerca de 5%', 'Cerca de 10%', 'Mais de 20%'],
+          correct: 1,
+          explain: 'O Brasil representa aproximadamente 5% da área agrícola mundial, mas é um dos maiores exportadores de alimentos.'
+        },
+        {
+          q: '🌱 O que é agricultura regenerativa?',
+          opts: [
+            'Técnica de cultivo acelerado com hormônios',
+            'Sistema que restaura a saúde do solo, biodiversidade e captura carbono enquanto produz alimentos',
+            'Produção em estufas com luz artificial',
+            'Cultivo de plantas geneticamente modificadas'
+          ],
+          correct: 1,
+          explain: 'A agricultura regenerativa vai além da sustentabilidade — ela restaura o ecossistema e ainda produz alimentos.'
+        },
+        {
+          q: '📡 Para que servem os sensores IoT no campo?',
+          opts: [
+            'Apenas para comunicação entre agricultores',
+            'Somente para controle de estoque',
+            'Monitorar temperatura, umidade do solo, pH e nutrientes em tempo real',
+            'Controlar o acesso à propriedade rural'
+          ],
+          correct: 2,
+          explain: 'Sensores IoT coletam dados ambientais do campo em tempo real, permitindo decisões precisas e automatizadas.'
+        },
+        {
+          q: '☀️ O que é agrovoltaica?',
+          opts: [
+            'Uso de bateria em tratores elétricos',
+            'Cultivo de plantas em painéis solares',
+            'Sistema que combina produção solar e agrícola na mesma área de terra',
+            'Técnica de irrigação com energia solar'
+          ],
+          correct: 2,
+          explain: 'A agrovoltaica instala painéis solares acima das lavouras, gerando energia enquanto protege as plantas e duplica o uso da terra.'
+        },
+        {
+          q: '🌾 Qual é a previsão de aumento na demanda de alimentos até 2050?',
+          opts: ['Cerca de 20%', 'Cerca de 35%', 'Cerca de 50%', 'Cerca de 70%'],
+          correct: 3,
+          explain: 'Segundo a FAO, a demanda mundial por alimentos deve crescer cerca de 70% até 2050, impulsionada pelo crescimento populacional.'
+        },
+        {
+          q: '🚁 Qual é a principal vantagem dos drones na agricultura?',
+          opts: [
+            'São mais baratos que tratores',
+            'Permitem monitoramento aéreo de precisão e aplicação localizada de insumos',
+            'Substituem completamente o trabalho humano',
+            'São usados apenas para fotografia das fazendas'
+          ],
+          correct: 1,
+          explain: 'Drones equipados com câmeras multiespectrais identificam pragas e doenças com precisão, reduzindo aplicação de defensivos em até 60%.'
+        },
+        {
+          q: '🌊 Qual percentual da água doce mundial é consumido pela agricultura?',
+          opts: ['Cerca de 20%', 'Cerca de 40%', 'Cerca de 70%', 'Cerca de 90%'],
+          correct: 2,
+          explain: 'A agricultura consome aproximadamente 70% de toda a água doce utilizada no mundo, tornando a irrigação eficiente essencial.'
+        },
+      ];
+
+      let currentQ   = 0;
+      let score      = 0;
+      let answered   = false;
+
+      const renderQuestion = () => {
+        const q    = QUESTIONS[currentQ];
+        const prog = ((currentQ) / QUESTIONS.length) * 100;
+
+        $('#quiz-inner').innerHTML = `
+          <div class="quiz-progress-bar" role="progressbar" aria-valuenow="${currentQ}" aria-valuemin="0" aria-valuemax="${QUESTIONS.length}" aria-label="Progresso do quiz: questão ${currentQ + 1} de ${QUESTIONS.length}">
+            <div class="quiz-progress-fill" style="width:${prog}%"></div>
+          </div>
+          <div class="quiz-meta">
+            <span class="quiz-counter">Questão ${currentQ + 1} de ${QUESTIONS.length}</span>
+            <span class="quiz-score-disp">Pontos: ${score}</span>
+          </div>
+          <p class="quiz-question" id="quiz-q-label">${q.q}</p>
+          <div class="quiz-options" role="group" aria-labelledby="quiz-q-label" id="quiz-opts">
+            ${q.opts.map((opt, i) => `
+              <button class="quiz-opt" data-idx="${i}" aria-label="Opção ${i + 1}: ${opt}">
+                <span aria-hidden="true">${['A', 'B', 'C', 'D'][i]})</span> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" aria-live="polite"></div>
+          <div class="quiz-nav" id="quiz-nav"></div>
+        `;
+        answered = false;
+
+        $$('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx)));
+        });
+      };
+
+      const handleAnswer = (idx) => {
+        if (answered) return;
+        answered = true;
+
+        const q       = QUESTIONS[currentQ];
+        const opts    = $$('.quiz-opt');
+        const correct = idx === q.correct;
+
+        if (correct) score++;
+
+        opts.forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.correct) btn.classList.add('correct');
+          if (i === idx && !correct) btn.classList.add('wrong');
+        });
+
+        const feedback = $('#quiz-feedback');
+        feedback.className = `quiz-feedback ${correct ? 'ok' : 'bad'}`;
+        feedback.innerHTML = correct
+          ? `✅ <strong>Correto!</strong> ${q.explain}`
+          : `❌ <strong>Ops!</strong> A resposta correta é: <strong>${q.opts[q.correct]}</strong>. ${q.explain}`;
+
+        const nav = $('#quiz-nav');
+        const isLast = currentQ === QUESTIONS.length - 1;
+        nav.innerHTML = `
+          <button class="btn btn-primary" id="quiz-next" aria-label="${isLast ? 'Ver resultado final' : 'Próxima questão'}">
+            ${isLast ? '🏆 Ver Resultado' : 'Próxima →'}
+          </button>
+        `;
+        $('#quiz-next').addEventListener('click', () => {
+          if (isLast) renderResult();
+          else { currentQ++; renderQuestion(); }
+        });
+      };
+
+      const renderResult = () => {
+        const pct    = Math.round((score / QUESTIONS.length) * 100);
+        const stars  = pct >= 90 ? '⭐⭐⭐⭐⭐'
+                     : pct >= 70 ? '⭐⭐⭐⭐'
+                     : pct >= 50 ? '⭐⭐⭐'
+                     : pct >= 30 ? '⭐⭐'
+                     : '⭐';
+        const msg    = pct >= 90 ? 'Incrível! Você é um verdadeiro especialista em sustentabilidade!'
+                     : pct >= 70 ? 'Muito bem! Você conhece bastante sobre agro sustentável!'
+                     : pct >= 50 ? 'Bom trabalho! Continue aprendendo sobre o futuro do campo.'
+                     : pct >= 30 ? 'Continue estudando! O planeta precisa de mais pessoas informadas.'
+                     : 'Não desista! Explore este site e aprenda mais sobre sustentabilidade.';
+
+        $('#quiz-inner').innerHTML = `
+          <div class="quiz-result" role="region" aria-label="Resultado do quiz">
+            <div class="quiz-stars" aria-label="${stars.length / 2} estrelas">${stars}</div>
+            <div class="quiz-result-score grad-text">${score}<span style="font-size:2rem;color:var(--color-text-muted)">/${QUESTIONS.length}</span></div>
+            <p style="font-size:1.1rem;font-weight:700;color:var(--color-heading);margin:12px 0 8px">${pct}% de acertos</p>
+            <p class="quiz-result-msg">${msg}</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+              <button class="btn btn-primary" id="quiz-restart" aria-label="Reiniciar o quiz">🔄 Jogar Novamente</button>
+              <a href="#simulator" class="btn btn-ghost" aria-label="Ir para o simulador sustentável">⚙️ Usar Simulador</a>
+            </div>
+          </div>
+        `;
+        $('#quiz-restart').addEventListener('click', () => {
+          currentQ = 0; score = 0; renderQuestion();
+        });
+      };
+
+      const init = () => {
+        if ($('#quiz-inner')) renderQuestion();
+      };
+
+      return { init };
+    })();
+
+    /* ============================================================
+       MÓDULO: KEYBOARD NAVIGATION
+    ============================================================ */
+    const KeyboardNav = (() => {
+      const init = () => {
+        document.addEventListener('keydown', (e) => {
+          /* Skip to main on Tab+Enter on skip link */
+          if (e.key === 'Tab') return;
+          /* ESC closes mobile menu */
+          if (e.key === 'Escape') {
+            const mobileMenu = $('#mobile-menu');
+            if (mobileMenu.classList.contains('open')) {
+              mobileMenu.classList.remove('open');
+              $('#menu-toggle').setAttribute('aria-expanded', 'false');
+              $('#menu-toggle').focus();
+            }
+          }
+        });
+      };
+      return { init };
+    })();
+
+    /* ============================================================
+       BOOTSTRAP: Inicializar todos os módulos
+    ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      A11y.init();
+      Navigation.init();
+      ScrollAnimations.init();
+      Particles.init();
+      Simulator.init();
+      Quiz.init();
+      KeyboardNav.init();
+
+      /* Init circular charts on page load for viewport items */
+      setTimeout(() => {
+        const circFills = $$('.circ-fill');
+        circFills.forEach(c => {
+          const perc   = parseFloat(c.dataset.perc) / 100;
+          const circum = 2 * Math.PI * 35;
+          c.style.strokeDasharray  = circum;
+          c.style.strokeDashoffset = circum; /* start hidden */
+        });
+      }, 100);
+    });
+  </script>
+</body>
+</html>
